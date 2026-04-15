@@ -10,7 +10,7 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
   <script>
@@ -47,8 +47,8 @@
           },
           fontFamily: {
             headline: ["Space Grotesk", "sans-serif"],
-            body:     ["Inter", "sans-serif"],
-            label:    ["Inter", "sans-serif"],
+            body:     ["Outfit", "sans-serif"],
+            label:    ["Outfit", "sans-serif"],
             mono:     ["JetBrains Mono", "Consolas", "monospace"],
           }
         }
@@ -56,52 +56,92 @@
     }
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+    body { font-family: 'Outfit', sans-serif; background-color: #131313; color: #e5e2e1; }
     .font-headline { font-family: 'Space Grotesk', sans-serif; }
     .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    .glass-card { background: rgba(53, 53, 52, 0.4); backdrop-filter: blur(12px); }
+
+    .glass-card {
+      background: rgba(42, 42, 42, 0.55);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
     .pulse-dot { animation: amw-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
     @keyframes amw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-    .text-gradient { background: linear-gradient(135deg, #b8c8da 0%, #66dd8b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #b8c8da 0%, #66dd8b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-item {
+      animation: reveal-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hover-lift {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hover-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+    }
+
+    /* Filter button states */
+    .filter-btn {
+      transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .filter-btn:active { transform: scale(0.97); }
   </style>
 </head>
-<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<body class="bg-background text-on-surface min-h-[100dvh] flex flex-col">
 
 <!-- ── Nav ─────────────────────────────────────────────────────────── -->
-<header class="sticky top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl shadow-[0_4px_40px_rgba(0,0,0,0.5)]">
+<header class="sticky top-0 w-full z-50 bg-[#131313]/85 backdrop-blur-xl border-b border-outline-variant/10">
   <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
     <div class="flex items-center gap-3">
-      <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">settings_remote</span>
-      <a href="/" class="text-xl font-bold tracking-tighter text-on-surface uppercase font-headline">AutoMagisch Wonen</a>
+      <span class="material-symbols-outlined text-secondary text-xl" style="font-variation-settings:'FILL' 1;">settings_remote</span>
+      <a href="/" class="text-lg font-bold tracking-tighter text-on-surface uppercase font-headline">AutoMagisch Wonen</a>
     </div>
-    <nav class="hidden md:flex items-center gap-8 font-label text-[0.6875rem] tracking-widest uppercase">
-      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/">Home</a>
-      <a class="text-secondary border-b-2 border-secondary pb-1" href="/blogs">Artikelen</a>
-      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/over-mij">Over mij</a>
+    <nav class="hidden md:flex items-center gap-1 font-label text-[0.6875rem] tracking-widest uppercase">
+      <a class="px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-300" href="/">Home</a>
+      <a class="px-3 py-1.5 rounded-full bg-secondary/15 text-secondary font-bold transition-all duration-300" href="/blogs">Artikelen</a>
+      <a class="px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-300" href="/over-mij">Over mij</a>
     </nav>
     <button aria-label="Zoeken" class="p-2 hover:bg-surface-container-high transition-all duration-300 rounded-full">
-      <span class="material-symbols-outlined text-primary">search</span>
+      <span class="material-symbols-outlined text-primary text-xl">search</span>
     </button>
   </div>
 </header>
 
-<main class="flex-1 pb-24">
+<main class="flex-1 pb-28">
 
-  <!-- ── Hero ───────────────────────────────────────────────────────── -->
+  <!-- ── Page header ──────────────────────────────────────────────── -->
   <section class="py-16 border-b border-outline-variant/10">
     <div class="max-w-7xl mx-auto px-6">
       <nav aria-label="Broodkruimelpad" class="mb-6">
         <ol class="flex gap-2 text-sm text-on-surface-variant list-none flex-wrap items-center">
-          <li><a href="/" class="hover:text-primary transition-colors">AutoMagisch Wonen</a></li>
-          <li class="text-outline-variant/60 mx-1">›</li>
+          <li><a href="/" class="hover:text-primary transition-colors duration-300">AutoMagisch Wonen</a></li>
+          <li class="text-outline-variant/50 mx-1">›</li>
           <li class="text-on-surface">Artikelen</li>
         </ol>
       </nav>
       <span class="text-[0.6875rem] font-bold tracking-widest uppercase text-secondary mb-3 block">Kennisbank</span>
-      <h1 class="text-5xl md:text-6xl font-headline font-bold tracking-tighter mb-4">
+      <h1 class="text-4xl md:text-5xl font-headline font-bold tracking-tighter mb-4">
         Artikelen &amp; Gidsen
       </h1>
-      <p class="text-on-surface-variant text-lg max-w-2xl">
+      <p class="text-on-surface-variant text-base max-w-xl leading-relaxed">
         Automations, hardware-tips en stap-voor-stap gidsen voor je slimme huis.
         Van de eerste sensor tot complexe aanwezigheidsdetectie.
       </p>
@@ -109,65 +149,68 @@
   </section>
 
   <div class="max-w-7xl mx-auto px-6 pt-12">
-    <div class="flex flex-col lg:flex-row gap-12">
+    <div class="flex flex-col lg:flex-row gap-12 xl:gap-16">
 
       <!-- ── Sidebar ─────────────────────────────────────────────────── -->
-      <aside class="lg:w-56 shrink-0 space-y-8">
+      <aside class="lg:w-52 xl:w-56 shrink-0 space-y-8">
+
         <div>
-          <h3 class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Categorie</h3>
-          <nav class="space-y-1" id="cat-nav">
+          <h3 class="text-[0.625rem] font-bold uppercase tracking-widest text-on-surface-variant/60 mb-3">Categorie</h3>
+          <nav class="space-y-0.5" id="cat-nav">
             <button onclick="setFilter('all','cat')" data-cat="all"
-              class="filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-secondary text-on-secondary font-semibold transition-all text-sm text-left">
-              <span class="material-symbols-outlined text-lg" aria-hidden="true">view_list</span>Alle artikelen
+              class="filter-btn filter-cat w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-secondary/15 text-secondary font-semibold text-sm text-left border border-secondary/20">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">view_list</span>Alle artikelen
             </button>
             <button onclick="setFilter('Automatisering','cat')" data-cat="Automatisering"
-              class="filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
-              <span class="material-symbols-outlined text-lg" aria-hidden="true">precision_manufacturing</span>Automatisering
+              class="filter-btn filter-cat w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface text-sm text-left border border-transparent">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">precision_manufacturing</span>Automatisering
             </button>
             <button onclick="setFilter('Hardware','cat')" data-cat="Hardware"
-              class="filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
-              <span class="material-symbols-outlined text-lg" aria-hidden="true">memory</span>Hardware
+              class="filter-btn filter-cat w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface text-sm text-left border border-transparent">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">memory</span>Hardware
             </button>
             <button onclick="setFilter('Energie','cat')" data-cat="Energie"
-              class="filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
-              <span class="material-symbols-outlined text-lg" aria-hidden="true">bolt</span>Energie
+              class="filter-btn filter-cat w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface text-sm text-left border border-transparent">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>Energie
             </button>
           </nav>
         </div>
+
         <div>
-          <h3 class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Niveau</h3>
-          <nav class="space-y-1" id="level-nav">
+          <h3 class="text-[0.625rem] font-bold uppercase tracking-widest text-on-surface-variant/60 mb-3">Niveau</h3>
+          <nav class="space-y-0.5" id="level-nav">
             <button onclick="setFilter('all','level')" data-level="all"
-              class="filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-high text-on-surface font-semibold transition-all text-sm text-left border border-secondary/30">
+              class="filter-btn filter-level w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-semibold text-sm text-left border border-outline-variant/25">
               Alles
             </button>
             <button onclick="setFilter('Starter','level')" data-level="Starter"
-              class="filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
+              class="filter-btn filter-level w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface text-sm text-left border border-transparent">
               Starter
             </button>
             <button onclick="setFilter('Gemiddeld','level')" data-level="Gemiddeld"
-              class="filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
+              class="filter-btn filter-level w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface text-sm text-left border border-transparent">
               Gemiddeld
             </button>
             <button onclick="setFilter('Gevorderd','level')" data-level="Gevorderd"
-              class="filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
+              class="filter-btn filter-level w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface text-sm text-left border border-transparent">
               Gevorderd
             </button>
           </nav>
         </div>
+
       </aside>
 
       <!-- ── Main feed ────────────────────────────────────────────────── -->
       <section class="flex-1 min-w-0">
         <!-- Featured (newest) -->
-        <div id="featured-slot" style="min-height:300px"></div>
+        <div id="featured-slot" style="min-height:260px"></div>
         <!-- Rest -->
-        <div class="space-y-8 mt-10" id="article-list" style="min-height:300px"></div>
+        <div class="space-y-5 mt-8" id="article-list" style="min-height:260px"></div>
         <!-- Load more -->
-        <button id="toon-meer-btn" class="hidden mt-10 w-full py-4 rounded-full border-2 border-primary text-primary font-bold hover:bg-primary hover:text-on-primary transition-all uppercase text-sm tracking-widest">
+        <button id="toon-meer-btn" class="hidden mt-10 w-full py-3.5 rounded-full border border-outline-variant/30 text-on-surface-variant font-semibold hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant/60 transition-all duration-300 text-sm tracking-wide">
           Meer artikelen laden
         </button>
-        <p id="empty-state" class="hidden text-on-surface-variant text-sm py-16 text-center font-mono uppercase tracking-widest">
+        <p id="empty-state" class="hidden text-on-surface-variant/30 text-sm py-20 text-center font-mono uppercase tracking-widest">
           Geen artikelen gevonden in deze selectie.
         </p>
       </section>
@@ -177,21 +220,21 @@
 </main>
 
 <!-- ── Footer ─────────────────────────────────────────────────────── -->
-<footer class="bg-[#131313] w-full py-12 border-t border-outline-variant/15">
+<footer class="w-full py-12 border-t border-outline-variant/10">
   <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
     <div class="space-y-3 text-center md:text-left">
       <div class="flex items-center justify-center md:justify-start gap-2">
         <span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings:'FILL' 1;">settings_remote</span>
         <span class="text-primary font-black font-headline uppercase tracking-tighter">AutoMagisch Wonen</span>
       </div>
-      <p class="text-on-surface-variant/40 text-[0.6875rem] tracking-widest uppercase">
+      <p class="text-on-surface-variant/35 text-[0.6875rem] tracking-widest uppercase">
         &copy; <span id="jaar"></span> AutoMagisch Wonen. Sommige links zijn affiliate-links.
       </p>
     </div>
     <nav class="flex flex-wrap gap-6 justify-center text-[0.6875rem] font-label tracking-widest uppercase">
-      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/affiliate-disclaimer">Affiliate disclaimer</a>
-      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/privacybeleid">Privacybeleid</a>
-      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/over-mij">Over mij</a>
+      <a class="text-on-surface-variant/35 hover:text-primary transition-colors duration-300" href="/affiliate-disclaimer">Affiliate disclaimer</a>
+      <a class="text-on-surface-variant/35 hover:text-primary transition-colors duration-300" href="/privacybeleid">Privacybeleid</a>
+      <a class="text-on-surface-variant/35 hover:text-primary transition-colors duration-300" href="/over-mij">Over mij</a>
     </nav>
   </div>
 </footer>
@@ -223,42 +266,45 @@
 
   function featuredHTML(b) {
     const lc = LEVEL_COLOR[b.level] || LEVEL_COLOR['Starter'];
-    return `<a href="/blogs/${b.slug}" class="block relative w-full aspect-[21/9] rounded-3xl overflow-hidden group border border-outline-variant/10">
-      <img src="${b.image}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale-[30%]" width="1200" height="514" fetchpriority="high" onerror="this.style.display='none'"/>
-      <div class="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent"></div>
-      <div class="absolute bottom-0 p-8 md:p-12 max-w-2xl">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="px-3 py-1 rounded-full border text-[0.6875rem] font-bold uppercase tracking-widest backdrop-blur-sm ${lc}">${b.level || 'Starter'}</span>
-          <span class="text-[0.6875rem] font-bold tracking-widest uppercase text-secondary">${b.category}</span>
-          <span class="text-on-surface-variant/40 text-[0.6875rem]">•</span>
-          <span class="text-on-surface-variant text-[0.6875rem]">${formatDate(b.date)}</span>
+    return `<a href="/blogs/${b.slug}" class="block relative w-full rounded-3xl overflow-hidden group border border-outline-variant/10 hover:border-outline-variant/25 reveal-item" style="animation-delay:0ms">
+      <div class="relative aspect-[21/8] overflow-hidden bg-surface-container">
+        <img src="${b.image}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale-[25%] group-hover:grayscale-0" width="1200" height="457" fetchpriority="high" onerror="this.style.display='none'"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-background/95 via-background/35 to-transparent"></div>
+      </div>
+      <div class="absolute bottom-0 p-8 md:p-10 max-w-2xl">
+        <div class="flex items-center gap-3 mb-3 flex-wrap">
+          <span class="px-3 py-1 rounded-full border text-[0.625rem] font-bold uppercase tracking-widest backdrop-blur-sm ${lc}">${b.level || 'Starter'}</span>
+          <span class="text-[0.625rem] font-bold tracking-widest uppercase text-secondary">${b.category}</span>
+          <span class="text-on-surface-variant/40 text-[0.625rem]">&bull;</span>
+          <time class="text-on-surface-variant text-[0.625rem]">${formatDate(b.date)}</time>
         </div>
-        <h2 class="text-white text-2xl md:text-3xl font-headline font-bold mb-3 leading-tight">${b.title}</h2>
-        <p class="text-white/70 text-sm md:text-base mb-4 line-clamp-2 leading-relaxed">${b.description}</p>
-        <span class="inline-flex items-center text-secondary font-bold gap-1 text-sm uppercase tracking-widest">
-          Lees artikel <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+        <h2 class="text-white text-2xl md:text-[1.7rem] font-headline font-bold mb-3 leading-tight">${b.title}</h2>
+        <p class="text-white/60 text-sm md:text-base mb-4 line-clamp-2 leading-relaxed">${b.description}</p>
+        <span class="inline-flex items-center text-secondary font-semibold gap-1.5 text-xs uppercase tracking-widest">
+          Lees artikel <span class="material-symbols-outlined text-sm">arrow_forward</span>
         </span>
       </div>
     </a>`;
   }
 
-  function articleHTML(b) {
+  function articleHTML(b, idx) {
     const lc = LEVEL_COLOR[b.level] || LEVEL_COLOR['Starter'];
-    return `<article class="blog-article flex flex-col md:flex-row gap-6 items-start group">
-      <div class="w-full md:w-56 aspect-video rounded-2xl overflow-hidden bg-surface-container-low shrink-0">
-        <img src="${b.image}" alt="${b.title}" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0" width="224" height="126" loading="lazy" onerror="this.style.display='none'"/>
+    const delay = Math.min(idx * 60, 360);
+    return `<article class="blog-article group flex flex-col sm:flex-row gap-5 items-start p-5 rounded-2xl hover:bg-surface-container-low transition-colors duration-300 reveal-item -mx-5" style="animation-delay:${delay}ms">
+      <div class="w-full sm:w-44 aspect-video rounded-xl overflow-hidden bg-surface-container-low shrink-0">
+        <img src="${b.image}" alt="${b.title}" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0" width="176" height="99" loading="lazy" onerror="this.style.display='none'"/>
       </div>
-      <div class="flex-1 py-1">
-        <div class="flex items-center gap-3 mb-2 flex-wrap">
-          <span class="px-2 py-0.5 rounded-full border text-[0.625rem] font-bold uppercase tracking-widest ${lc}">${b.level || 'Starter'}</span>
+      <div class="flex-1 py-0.5 space-y-2">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full border text-[0.625rem] font-bold uppercase tracking-widest ${lc}">${b.level || 'Starter'}</span>
           <span class="text-secondary font-bold text-[0.625rem] uppercase tracking-widest">${b.category}</span>
-          <span class="text-on-surface-variant/40 text-[0.625rem]">•</span>
-          <span class="text-on-surface-variant text-[0.625rem]">${formatDate(b.date)}</span>
+          <span class="text-on-surface-variant/35 text-[0.625rem]">&bull;</span>
+          <time class="text-on-surface-variant text-[0.625rem]">${formatDate(b.date)}</time>
         </div>
-        <h3 class="text-lg font-headline font-bold text-on-surface mb-2 leading-snug group-hover:text-secondary transition-colors">${b.title}</h3>
-        <p class="text-on-surface-variant text-sm leading-relaxed mb-3 line-clamp-2">${b.description}</p>
-        <a href="/blogs/${b.slug}" class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-1 hover:text-secondary transition-colors">
-          Lees meer <span class="material-symbols-outlined text-xs transition-transform group-hover:translate-x-1">arrow_forward</span>
+        <h3 class="text-base font-headline font-bold text-on-surface leading-snug group-hover:text-secondary transition-colors duration-300">${b.title}</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed line-clamp-2">${b.description}</p>
+        <a href="/blogs/${b.slug}" class="text-primary font-semibold text-xs uppercase tracking-widest inline-flex items-center gap-1 hover:text-secondary transition-colors duration-300 pt-0.5">
+          Lees meer <span class="material-symbols-outlined text-xs">arrow_forward</span>
         </a>
       </div>
     </article>`;
@@ -270,7 +316,7 @@
     const rest = blogs.slice(1);
 
     document.getElementById('featured-slot').innerHTML = featured ? featuredHTML(featured) : '';
-    document.getElementById('article-list').innerHTML  = rest.slice(0, visibleCount).map(articleHTML).join('');
+    document.getElementById('article-list').innerHTML  = rest.slice(0, visibleCount).map((b, i) => articleHTML(b, i)).join('');
 
     const btn = document.getElementById('toon-meer-btn');
     btn.classList.toggle('hidden', rest.length <= visibleCount);
@@ -283,16 +329,16 @@
       document.querySelectorAll('.filter-cat').forEach(btn => {
         const active = btn.dataset.cat === val;
         btn.className = active
-          ? 'filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-secondary text-on-secondary font-semibold transition-all text-sm text-left'
-          : 'filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left';
+          ? 'filter-btn filter-cat w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-secondary/15 text-secondary font-semibold text-sm text-left border border-secondary/20'
+          : 'filter-btn filter-cat w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface text-sm text-left border border-transparent';
       });
     } else {
       activeLevel = val;
       document.querySelectorAll('.filter-level').forEach(btn => {
         const active = btn.dataset.level === val;
         btn.className = active
-          ? 'filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-high text-on-surface font-semibold transition-all text-sm text-left border border-secondary/30'
-          : 'filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left';
+          ? 'filter-btn filter-level w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-semibold text-sm text-left border border-outline-variant/25'
+          : 'filter-btn filter-level w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface text-sm text-left border border-transparent';
       });
     }
     visibleCount = PAGE_SIZE;

@@ -1,6 +1,6 @@
 <!--
 ================================================================================
-  AUTOMAGISCH WONEN — BLOG TEMPLATE v1
+  AUTOMAGISCH WONEN — BLOG TEMPLATE v2
 
   Kopieer dit bestand naar public/blogs/[slug]/index.html
   en vervang alle [PLACEHOLDERS] door de juiste inhoud.
@@ -26,7 +26,7 @@
 
   YAML code block:
     Vervang de voorbeeldregels in het .yaml-blok door de echte automation YAML.
-    Gebruik <span class="text-secondary">sleutel:</span> voor YAML-sleutels.
+    Gebruik <span class="yaml-key">sleutel:</span> voor YAML-sleutels.
 
   Hardware-links:
     Gebruik altijd de bol.com partnerkoppeling:
@@ -65,7 +65,7 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
   <script>
@@ -102,8 +102,8 @@
           },
           fontFamily: {
             headline: ["Space Grotesk", "sans-serif"],
-            body:     ["Inter", "sans-serif"],
-            label:    ["Inter", "sans-serif"],
+            body:     ["Outfit", "sans-serif"],
+            label:    ["Outfit", "sans-serif"],
             mono:     ["JetBrains Mono", "Consolas", "monospace"],
           }
         }
@@ -111,14 +111,24 @@
     }
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+    body { font-family: 'Outfit', sans-serif; background-color: #131313; color: #e5e2e1; }
     .font-headline { font-family: 'Space Grotesk', sans-serif; }
     .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    .glass-card { background: rgba(53, 53, 52, 0.4); backdrop-filter: blur(12px); }
+
+    /* Liquid Glass — inner refraction border, no outer glow */
+    .glass-card {
+      background: rgba(42, 42, 42, 0.55);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
     .pulse-dot { animation: amw-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
     @keyframes amw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-    .text-gradient { background: linear-gradient(135deg, #b8c8da 0%, #66dd8b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
     .primary-gradient { background: linear-gradient(135deg, #b8c8da 0%, #66dd8b 100%); }
+
     /* YAML syntax highlighting */
     .yaml-key   { color: #66dd8b; }
     .yaml-val   { color: #b8c8da; }
@@ -126,17 +136,95 @@
     .yaml-num   { color: #f28779; }
     .yaml-bool  { color: #d2a8ff; }
     .yaml-comment { color: #5c636e; font-style: italic; }
-    /* Article content styling */
-    .article-body p { font-size: 1.05rem; line-height: 1.8; color: #c4c7cc; margin-bottom: 1.5rem; }
-    .article-body h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; color: #e5e2e1; margin-top: 2.5rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
-    .article-body h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 600; color: #b8c8da; margin-top: 2rem; margin-bottom: 0.75rem; }
+
+    /* Article body typography */
+    .article-body p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #c4c7cc;
+      margin-bottom: 1.5rem;
+    }
+    .article-body h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #e5e2e1;
+      margin-top: 2.75rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.025em;
+    }
+    .article-body h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #b8c8da;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
     .article-body ul { list-style: none; padding: 0; margin-bottom: 1.5rem; }
-    .article-body ul li { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; color: #c4c7cc; font-size: 1.05rem; line-height: 1.7; }
-    .article-body ul li::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #66dd8b; margin-top: 0.6rem; flex-shrink: 0; }
-    .article-body code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; background: #2a2a2a; color: #66dd8b; padding: 0.15rem 0.4rem; border-radius: 0.25rem; }
+    .article-body ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      color: #c4c7cc;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .article-body ul li::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #66dd8b;
+      margin-top: 0.65rem;
+      flex-shrink: 0;
+    }
+    .article-body code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      background: #2a2a2a;
+      color: #66dd8b;
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.3rem;
+      border: 1px solid rgba(102,221,139,0.15);
+    }
+
     /* Step counter */
-    .step-num { width: 3rem; height: 3rem; border-radius: 50%; background: #2a2a2a; border: 1px solid #43474c; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #b8c8da; flex-shrink: 0; transition: background 0.2s, color 0.2s; }
-    .step-group:hover .step-num { background: #b8c8da; color: #223240; }
+    .step-num {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      background: #201f1f;
+      border: 1px solid #43474c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #b8c8da;
+      flex-shrink: 0;
+      transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .step-group:hover .step-num {
+      background: #66dd8b;
+      color: #003919;
+      border-color: #66dd8b;
+    }
+
+    /* FAQ accordion */
+    details summary::-webkit-details-marker { display: none; }
+
+    /* Hover lift */
+    .hover-lift {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.28); }
   </style>
 
   <!-- Structured data: BreadcrumbList -->
@@ -198,37 +286,38 @@
 <body class="bg-background text-on-surface">
 
 <!-- ── Nav ─────────────────────────────────────────────────────────── -->
-<header class="sticky top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl shadow-[0_4px_40px_rgba(0,0,0,0.5)]">
+<header class="sticky top-0 w-full z-50 bg-[#131313]/85 backdrop-blur-xl border-b border-outline-variant/10">
   <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
     <div class="flex items-center gap-3">
-      <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">settings_remote</span>
-      <a href="/" class="text-xl font-bold tracking-tighter text-on-surface uppercase font-headline">AutoMagisch Wonen</a>
+      <span class="material-symbols-outlined text-secondary text-xl" style="font-variation-settings:'FILL' 1;">settings_remote</span>
+      <a href="/" class="text-lg font-bold tracking-tighter text-on-surface uppercase font-headline">AutoMagisch Wonen</a>
     </div>
-    <nav class="hidden md:flex items-center gap-8 font-label text-[0.6875rem] tracking-widest uppercase">
-      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/">Home</a>
-      <a class="text-secondary border-b-2 border-secondary pb-1" href="/blogs">Artikelen</a>
-      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/over-mij">Over mij</a>
+    <nav class="hidden md:flex items-center gap-1 font-label text-[0.6875rem] tracking-widest uppercase">
+      <a class="px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-300" href="/">Home</a>
+      <a class="px-3 py-1.5 rounded-full bg-secondary/15 text-secondary font-bold transition-all duration-300" href="/blogs">Artikelen</a>
+      <a class="px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-300" href="/over-mij">Over mij</a>
     </nav>
     <button aria-label="Zoeken" class="p-2 hover:bg-surface-container-high transition-all duration-300 rounded-full">
-      <span class="material-symbols-outlined text-primary">search</span>
+      <span class="material-symbols-outlined text-primary text-xl">search</span>
     </button>
   </div>
 </header>
 
-<main class="pb-24">
+<main class="pb-28">
   <div class="max-w-7xl mx-auto px-6 pt-10">
 
     <!-- ── Breadcrumbs ─────────────────────────────────────────────── -->
     <nav aria-label="Broodkruimelpad" class="flex items-center gap-2 mb-10 text-sm text-on-surface-variant flex-wrap">
-      <a class="hover:text-primary transition-colors" href="/">Home</a>
-      <span class="material-symbols-outlined text-sm text-outline-variant/60" aria-hidden="true">chevron_right</span>
-      <a class="hover:text-primary transition-colors" href="/blogs">Artikelen</a>
-      <span class="material-symbols-outlined text-sm text-outline-variant/60" aria-hidden="true">chevron_right</span>
+      <a class="hover:text-primary transition-colors duration-300" href="/">Home</a>
+      <span class="material-symbols-outlined text-sm text-outline-variant/50" aria-hidden="true">chevron_right</span>
+      <a class="hover:text-primary transition-colors duration-300" href="/blogs">Artikelen</a>
+      <span class="material-symbols-outlined text-sm text-outline-variant/50" aria-hidden="true">chevron_right</span>
       <span class="text-on-surface">[CATEGORY]</span>
     </nav>
 
     <!-- ── Asymmetric Hero ─────────────────────────────────────────── -->
-    <section class="grid grid-cols-12 gap-8 mb-16 items-end">
+    <section class="grid grid-cols-12 gap-8 mb-20 items-end">
+      <!-- Content — wider left column -->
       <div class="col-span-12 lg:col-span-7">
         <!-- Status + niveau -->
         <div class="flex items-center gap-3 mb-6 flex-wrap">
@@ -239,14 +328,14 @@
           <span class="text-[0.6875rem] font-bold tracking-widest uppercase text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">[CATEGORY]</span>
         </div>
 
-        <h1 class="font-headline text-4xl md:text-6xl font-bold tracking-tighter leading-[1.0] mb-6 text-on-surface">
+        <h1 class="font-headline text-4xl md:text-[3.25rem] xl:text-[3.75rem] font-bold tracking-tighter leading-[1.05] mb-6 text-on-surface">
           [ARTICLE_TITLE]
         </h1>
 
-        <!-- Meta -->
-        <div class="flex items-center gap-6 py-5 border-y border-outline-variant/15 mb-6 flex-wrap">
+        <!-- Meta row -->
+        <div class="flex items-center gap-5 py-5 border-y border-outline-variant/12 mb-6 flex-wrap">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center">
+            <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
               <span class="material-symbols-outlined text-secondary text-sm" aria-hidden="true">settings_remote</span>
             </div>
             <div>
@@ -254,21 +343,21 @@
               <p class="text-xs text-on-surface-variant">[CATEGORY]</p>
             </div>
           </div>
-          <div>
-            <p class="text-[0.6875rem] uppercase tracking-widest text-on-surface-variant font-bold mb-0.5">Gepubliceerd</p>
+          <div class="border-l border-outline-variant/20 pl-5">
+            <p class="text-[0.625rem] uppercase tracking-widest text-on-surface-variant font-bold mb-0.5">Gepubliceerd</p>
             <time datetime="[DATE_ISO]" class="text-sm text-on-surface">[DATE_DISPLAY]</time>
           </div>
         </div>
 
         <!-- Intro alinea -->
-        <p class="text-xl text-on-surface-variant leading-relaxed">
+        <p class="text-[1.1rem] text-on-surface-variant leading-[1.8]">
           [INTRO_ALINEA — schrijf 2-3 zinnen. Beantwoord direct wat de automation doet en wat je nodig hebt. Geen opsomming.]
         </p>
       </div>
 
-      <!-- Hero afbeelding -->
+      <!-- Hero afbeelding — narrower right column -->
       <div class="col-span-12 lg:col-span-5 relative">
-        <div class="rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl relative group">
+        <div class="rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl relative group hover-lift">
           <img
             src="[IMG_SRC]"
             alt="[IMG_ALT]"
@@ -276,10 +365,10 @@
             width="600" height="450"
             fetchpriority="high"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-background/35 via-transparent to-transparent"></div>
         </div>
         <!-- Complexity widget -->
-        <div class="absolute -bottom-5 -left-5 glass-card p-5 rounded-2xl border border-outline-variant/15 max-w-[200px] hidden lg:block">
+        <div class="absolute -bottom-5 -left-5 glass-card p-4 rounded-2xl max-w-[196px] hidden lg:block">
           <span class="text-secondary font-label text-[0.625rem] tracking-widest uppercase block mb-2">Complexiteit</span>
           <!-- Vul dots in: bg-secondary = actief, bg-outline-variant/30 = inactief -->
           <div class="flex gap-1.5 mb-2">
@@ -287,63 +376,63 @@
             <div class="h-1 w-6 bg-outline-variant/30 rounded-full"></div>
             <div class="h-1 w-6 bg-outline-variant/30 rounded-full"></div>
           </div>
-          <p class="text-[0.75rem] text-on-surface-variant leading-snug">[LEVEL] niveau. [COMPLEXITEIT_OMSCHRIJVING]</p>
+          <p class="text-xs text-on-surface-variant leading-snug">[LEVEL] niveau. [COMPLEXITEIT_OMSCHRIJVING]</p>
         </div>
       </div>
     </section>
 
     <!-- ── Content grid ────────────────────────────────────────────── -->
-    <div class="grid grid-cols-12 gap-10 items-start">
+    <div class="grid grid-cols-12 gap-10 xl:gap-16 items-start">
 
       <!-- ── Sidebar ─────────────────────────────────────────────────── -->
-      <aside class="col-span-12 lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+      <aside class="col-span-12 lg:col-span-4 space-y-5 lg:sticky lg:top-24">
 
         <!-- Waarom het werkt -->
-        <div class="bg-surface-container-low p-7 rounded-3xl">
-          <h2 class="font-headline text-xl font-bold mb-5 text-primary tracking-tight">Waarom het werkt</h2>
+        <div class="bg-surface-container-low p-7 rounded-3xl border border-outline-variant/10">
+          <h2 class="font-headline text-base font-bold mb-4 text-primary tracking-tight uppercase text-[0.75rem] tracking-widest">Waarom het werkt</h2>
           <p class="text-on-surface-variant text-sm leading-relaxed mb-5">
             [UITLEG WAAROM DEZE AUTOMATION SLIM IS — 2-4 zinnen over de logica en het voordeel]
           </p>
           <ul class="space-y-3">
             <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-secondary text-lg mt-0.5" aria-hidden="true">check_circle</span>
-              <span class="text-sm leading-relaxed">[VOORDEEL 1]</span>
+              <span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0" aria-hidden="true" style="font-variation-settings:'FILL' 1;">check_circle</span>
+              <span class="text-sm leading-relaxed text-on-surface-variant">[VOORDEEL 1]</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-secondary text-lg mt-0.5" aria-hidden="true">check_circle</span>
-              <span class="text-sm leading-relaxed">[VOORDEEL 2]</span>
+              <span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0" aria-hidden="true" style="font-variation-settings:'FILL' 1;">check_circle</span>
+              <span class="text-sm leading-relaxed text-on-surface-variant">[VOORDEEL 2]</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-secondary text-lg mt-0.5" aria-hidden="true">check_circle</span>
-              <span class="text-sm leading-relaxed">[VOORDEEL 3]</span>
+              <span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0" aria-hidden="true" style="font-variation-settings:'FILL' 1;">check_circle</span>
+              <span class="text-sm leading-relaxed text-on-surface-variant">[VOORDEEL 3]</span>
             </li>
           </ul>
         </div>
 
         <!-- Benodigde hardware -->
-        <div class="bg-surface-container-low p-7 rounded-3xl">
-          <h2 class="font-headline text-xl font-bold mb-5 text-primary tracking-tight">Benodigde hardware</h2>
-          <div class="space-y-3">
+        <div class="bg-surface-container-low p-7 rounded-3xl border border-outline-variant/10">
+          <h2 class="font-headline text-base font-bold mb-4 text-primary tracking-tight uppercase text-[0.75rem] tracking-widest">Benodigde hardware</h2>
+          <div class="space-y-2">
 
             <!-- Hardware item (herhaal dit blok per benodigde device) -->
             <!-- HARDWARE ITEM: leverbaar op bol.com -->
             <a href="[BOL_PARTNER_URL]"
                target="_blank" rel="noopener sponsored"
-               class="flex items-center justify-between p-4 bg-surface-container-high rounded-2xl hover:bg-surface-container-highest transition-all group">
+               class="flex items-center justify-between p-4 bg-surface-container rounded-2xl hover:bg-surface-container-high transition-all duration-300 group">
               <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors" aria-hidden="true">[DEVICE_ICON]</span>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors duration-300 text-lg" aria-hidden="true">[DEVICE_ICON]</span>
                 <div>
                   <p class="text-sm font-semibold text-on-surface">[DEVICE_NAAM]</p>
                   <p class="text-xs text-on-surface-variant">[DEVICE_OMSCHRIJVING]</p>
                 </div>
               </div>
-              <span class="material-symbols-outlined text-sm text-outline-variant group-hover:text-secondary transition-colors" aria-hidden="true">open_in_new</span>
+              <span class="material-symbols-outlined text-sm text-outline-variant group-hover:text-secondary transition-colors duration-300" aria-hidden="true">open_in_new</span>
             </a>
 
             <!-- HARDWARE ITEM: niet leverbaar / geen link (gebruik dit formaat) -->
             <!--
-            <div class="flex items-center gap-3 p-4 bg-surface-container-high rounded-2xl opacity-60">
-              <span class="material-symbols-outlined text-on-surface-variant">[DEVICE_ICON]</span>
+            <div class="flex items-center gap-3 p-4 bg-surface-container rounded-2xl opacity-50">
+              <span class="material-symbols-outlined text-on-surface-variant text-lg">[DEVICE_ICON]</span>
               <div>
                 <p class="text-sm font-semibold text-on-surface">[DEVICE_NAAM]</p>
                 <p class="text-xs text-on-surface-variant">Gebruik elk apparaat dat HA ondersteunt</p>
@@ -362,19 +451,19 @@
         <!-- ── YAML code block ──────────────────────────────────────── -->
         <div class="bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline-variant/10">
           <!-- Code block header -->
-          <div class="bg-surface-container-high px-6 py-3 flex justify-between items-center">
+          <div class="bg-surface-container-high px-5 py-3 flex justify-between items-center border-b border-outline-variant/10">
             <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-error/40"></span>
-              <span class="w-3 h-3 rounded-full bg-secondary/40"></span>
-              <span class="w-3 h-3 rounded-full bg-primary/40"></span>
-              <span class="text-[0.625rem] font-label text-outline-variant ml-4 uppercase tracking-widest font-mono">[AUTOMATION_BESTANDSNAAM].yaml</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-error/40"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary/40"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-primary/40"></span>
+              <span class="text-[0.625rem] font-label text-outline-variant ml-3 uppercase tracking-widest font-mono">[AUTOMATION_BESTANDSNAAM].yaml</span>
             </div>
-            <button onclick="copyYaml(this)" class="text-primary text-[0.625rem] uppercase tracking-widest font-bold hover:text-secondary transition-colors flex items-center gap-1.5">
+            <button onclick="copyYaml(this)" class="text-on-surface-variant text-[0.625rem] uppercase tracking-widest font-semibold hover:text-secondary transition-colors duration-300 flex items-center gap-1.5">
               <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span> Kopieer
             </button>
           </div>
           <!-- YAML content — vervang regels door de automation YAML -->
-          <pre class="p-8 font-mono text-sm leading-relaxed text-primary overflow-x-auto" id="yaml-block"><code><span class="yaml-key">alias:</span> <span class="yaml-str">"[AUTOMATION ALIAS]"</span>
+          <pre class="p-8 font-mono text-sm leading-[1.9] text-primary overflow-x-auto" id="yaml-block"><code><span class="yaml-key">alias:</span> <span class="yaml-str">"[AUTOMATION ALIAS]"</span>
 <span class="yaml-key">description:</span> <span class="yaml-str">"[OMSCHRIJVING]"</span>
 <span class="yaml-key">triggers:</span>
   - <span class="yaml-key">trigger:</span> <span class="yaml-val">time_pattern</span>
@@ -406,10 +495,10 @@
           <div class="flex gap-6 group step-group mt-8">
             <div class="flex flex-col items-center">
               <div class="step-num">01</div>
-              <div class="w-px flex-1 bg-outline-variant/20 mt-3"></div>
+              <div class="w-px flex-1 bg-outline-variant/15 mt-3"></div>
             </div>
             <div class="pb-10">
-              <h3 class="text-lg font-headline font-bold mb-2">[STAP 1 TITEL]</h3>
+              <h3 class="text-base font-headline font-bold mb-2 mt-0.5">[STAP 1 TITEL]</h3>
               <p class="text-on-surface-variant text-sm leading-relaxed">
                 [STAP 1 OMSCHRIJVING. Noem concrete entiteit-namen zoals <code>vacuum.jouw_robot</code> als voorbeeld.]
               </p>
@@ -420,10 +509,10 @@
           <div class="flex gap-6 group step-group">
             <div class="flex flex-col items-center">
               <div class="step-num">02</div>
-              <div class="w-px flex-1 bg-outline-variant/20 mt-3"></div>
+              <div class="w-px flex-1 bg-outline-variant/15 mt-3"></div>
             </div>
             <div class="pb-10">
-              <h3 class="text-lg font-headline font-bold mb-2">[STAP 2 TITEL]</h3>
+              <h3 class="text-base font-headline font-bold mb-2 mt-0.5">[STAP 2 TITEL]</h3>
               <p class="text-on-surface-variant text-sm leading-relaxed">[STAP 2 OMSCHRIJVING]</p>
             </div>
           </div>
@@ -434,16 +523,16 @@
               <div class="step-num">03</div>
             </div>
             <div>
-              <h3 class="text-lg font-headline font-bold mb-2">[STAP 3 TITEL]</h3>
+              <h3 class="text-base font-headline font-bold mb-2 mt-0.5">[STAP 3 TITEL]</h3>
               <p class="text-on-surface-variant text-sm leading-relaxed">[STAP 3 OMSCHRIJVING]</p>
             </div>
           </div>
         </section>
 
         <!-- ── Pro tip ───────────────────────────────────────────────── -->
-        <div class="glass-card p-7 rounded-3xl border border-secondary/10">
-          <h3 class="text-base font-headline font-bold mb-3 flex items-center gap-2 text-secondary">
-            <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
+        <div class="glass-card p-7 rounded-3xl border-l-2 border-l-secondary/50">
+          <h3 class="text-sm font-headline font-bold mb-3 flex items-center gap-2 text-secondary uppercase tracking-widest">
+            <span class="material-symbols-outlined text-base" aria-hidden="true" style="font-variation-settings:'FILL' 1;">lightbulb</span>
             Pro tip: [KOPREGEL]
           </h3>
           <p class="text-on-surface-variant text-sm leading-relaxed">
@@ -461,12 +550,12 @@
         <!-- ── FAQ ──────────────────────────────────────────────────── -->
         <section>
           <h2>Veelgestelde vragen</h2>
-          <div class="divide-y divide-outline-variant/20 mt-4">
+          <div class="divide-y divide-outline-variant/15 mt-4">
 
             <details class="group py-5">
               <summary class="flex justify-between items-center cursor-pointer list-none gap-4">
                 <span class="text-base font-semibold text-on-surface">[FAQ VRAAG 1]?</span>
-                <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <p class="text-sm leading-relaxed text-on-surface-variant mt-4 pr-8">[FAQ ANTWOORD 1]</p>
             </details>
@@ -474,7 +563,7 @@
             <details class="group py-5">
               <summary class="flex justify-between items-center cursor-pointer list-none gap-4">
                 <span class="text-base font-semibold text-on-surface">[FAQ VRAAG 2]?</span>
-                <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <p class="text-sm leading-relaxed text-on-surface-variant mt-4 pr-8">[FAQ ANTWOORD 2]</p>
             </details>
@@ -482,7 +571,7 @@
             <details class="group py-5">
               <summary class="flex justify-between items-center cursor-pointer list-none gap-4">
                 <span class="text-base font-semibold text-on-surface">[FAQ VRAAG 3]?</span>
-                <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <p class="text-sm leading-relaxed text-on-surface-variant mt-4 pr-8">[FAQ ANTWOORD 3]</p>
             </details>
@@ -490,7 +579,7 @@
             <details class="group py-5">
               <summary class="flex justify-between items-center cursor-pointer list-none gap-4">
                 <span class="text-base font-semibold text-on-surface">[FAQ VRAAG 4]?</span>
-                <span class="material-symbols-outlined text-primary shrink-0 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                <span class="material-symbols-outlined text-primary shrink-0 transition-transform duration-300 group-open:rotate-180" aria-hidden="true">expand_more</span>
               </summary>
               <p class="text-sm leading-relaxed text-on-surface-variant mt-4 pr-8">[FAQ ANTWOORD 4]</p>
             </details>
@@ -502,19 +591,19 @@
     </div>
 
     <!-- ── Gerelateerde artikelen ──────────────────────────────────── -->
-    <section class="mt-20 pt-12 border-t border-outline-variant/15">
-      <h2 class="text-xl font-headline font-bold text-on-surface mb-6">Gerelateerde artikelen</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <section class="mt-24 pt-12 border-t border-outline-variant/10">
+      <h2 class="text-lg font-headline font-bold text-on-surface mb-6 tracking-tight">Gerelateerde artikelen</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-        <a href="/blogs/[RELATED_SLUG_1]/" class="group block bg-surface-container-low rounded-3xl border border-outline-variant/10 hover:border-secondary/30 hover:bg-surface-container-high transition-all p-6">
-          <span class="text-[0.625rem] uppercase tracking-widest text-primary font-bold mb-2 block">[RELATED_LEVEL_1] &mdash; [RELATED_CATEGORY_1]</span>
-          <h3 class="font-headline font-bold text-on-surface group-hover:text-secondary transition-colors leading-snug mb-2">[RELATED_TITLE_1]</h3>
+        <a href="/blogs/[RELATED_SLUG_1]/" class="group block bg-surface-container-low rounded-3xl border border-outline-variant/10 hover:border-secondary/25 hover:bg-surface-container-high transition-all duration-300 p-6 hover-lift">
+          <span class="text-[0.625rem] uppercase tracking-widest text-primary font-bold mb-2 block">[RELATED_LEVEL_1] &middot; [RELATED_CATEGORY_1]</span>
+          <h3 class="font-headline font-bold text-on-surface group-hover:text-secondary transition-colors duration-300 leading-snug mb-2">[RELATED_TITLE_1]</h3>
           <p class="text-sm text-on-surface-variant leading-relaxed line-clamp-2">[RELATED_DESC_1]</p>
         </a>
 
-        <a href="/blogs/[RELATED_SLUG_2]/" class="group block bg-surface-container-low rounded-3xl border border-outline-variant/10 hover:border-secondary/30 hover:bg-surface-container-high transition-all p-6">
-          <span class="text-[0.625rem] uppercase tracking-widest text-primary font-bold mb-2 block">[RELATED_LEVEL_2] &mdash; [RELATED_CATEGORY_2]</span>
-          <h3 class="font-headline font-bold text-on-surface group-hover:text-secondary transition-colors leading-snug mb-2">[RELATED_TITLE_2]</h3>
+        <a href="/blogs/[RELATED_SLUG_2]/" class="group block bg-surface-container-low rounded-3xl border border-outline-variant/10 hover:border-secondary/25 hover:bg-surface-container-high transition-all duration-300 p-6 hover-lift">
+          <span class="text-[0.625rem] uppercase tracking-widest text-primary font-bold mb-2 block">[RELATED_LEVEL_2] &middot; [RELATED_CATEGORY_2]</span>
+          <h3 class="font-headline font-bold text-on-surface group-hover:text-secondary transition-colors duration-300 leading-snug mb-2">[RELATED_TITLE_2]</h3>
           <p class="text-sm text-on-surface-variant leading-relaxed line-clamp-2">[RELATED_DESC_2]</p>
         </a>
 
@@ -525,21 +614,21 @@
 </main>
 
 <!-- ── Footer ─────────────────────────────────────────────────────── -->
-<footer class="bg-[#131313] w-full py-12 border-t border-outline-variant/15">
+<footer class="w-full py-12 border-t border-outline-variant/10">
   <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
     <div class="space-y-3 text-center md:text-left">
       <div class="flex items-center justify-center md:justify-start gap-2">
         <span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings:'FILL' 1;">settings_remote</span>
         <span class="text-primary font-black font-headline uppercase tracking-tighter">AutoMagisch Wonen</span>
       </div>
-      <p class="text-on-surface-variant/40 text-[0.6875rem] tracking-widest uppercase">
+      <p class="text-on-surface-variant/35 text-[0.6875rem] tracking-widest uppercase">
         &copy; <span id="jaar"></span> AutoMagisch Wonen. Sommige links zijn affiliate-links.
       </p>
     </div>
     <nav class="flex flex-wrap gap-6 justify-center text-[0.6875rem] font-label tracking-widest uppercase">
-      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/affiliate-disclaimer">Affiliate disclaimer</a>
-      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/privacybeleid">Privacybeleid</a>
-      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/over-mij">Over mij</a>
+      <a class="text-on-surface-variant/35 hover:text-primary transition-colors duration-300" href="/affiliate-disclaimer">Affiliate disclaimer</a>
+      <a class="text-on-surface-variant/35 hover:text-primary transition-colors duration-300" href="/privacybeleid">Privacybeleid</a>
+      <a class="text-on-surface-variant/35 hover:text-primary transition-colors duration-300" href="/over-mij">Over mij</a>
     </nav>
   </div>
 </footer>
@@ -547,7 +636,6 @@
 <script>
   document.getElementById('jaar').textContent = new Date().getFullYear();
 
-  // YAML kopieerfunctie
   function copyYaml(btn) {
     const pre = document.getElementById('yaml-block');
     navigator.clipboard.writeText(pre.innerText).then(() => {

@@ -21,7 +21,7 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
   <script>
@@ -58,8 +58,8 @@
           },
           fontFamily: {
             headline: ["Space Grotesk", "sans-serif"],
-            body:     ["Inter", "sans-serif"],
-            label:    ["Inter", "sans-serif"],
+            body:     ["Outfit", "sans-serif"],
+            label:    ["Outfit", "sans-serif"],
             mono:     ["JetBrains Mono", "Consolas", "monospace"],
           }
         }
@@ -67,10 +67,10 @@
     }
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+    body { font-family: 'Outfit', sans-serif; background-color: #131313; color: #e5e2e1; }
     .font-headline { font-family: 'Space Grotesk', sans-serif; }
     .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    .glass-card { background: rgba(53, 53, 52, 0.4); backdrop-filter: blur(12px); }
+    .glass-card { background: rgba(42, 42, 42, 0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.06); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
     .pulse-dot { animation: amw-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
     @keyframes amw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
     .text-gradient { background: linear-gradient(135deg, #b8c8da 0%, #66dd8b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
@@ -81,12 +81,14 @@
     .yaml-num   { color: #f28779; }
     .yaml-bool  { color: #d2a8ff; }
     .yaml-comment { color: #5c636e; font-style: italic; }
-    .article-body p { font-size: 1.05rem; line-height: 1.8; color: #c4c7cc; margin-bottom: 1.5rem; }
-    .article-body h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; color: #e5e2e1; margin-top: 2.5rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .article-body p { font-size: 1.05rem; line-height: 1.85; color: #c4c7cc; margin-bottom: 1.5rem; }
+    .article-body h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: #e5e2e1; margin-top: 2.75rem; margin-bottom: 1rem; letter-spacing: -0.025em; }
     .article-body h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; color: #b8c8da; margin-top: 2rem; margin-bottom: 0.75rem; }
-    .article-body code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; background: #2a2a2a; color: #66dd8b; padding: 0.15rem 0.4rem; border-radius: 0.25rem; }
-    .step-num { width: 3rem; height: 3rem; border-radius: 50%; background: #2a2a2a; border: 1px solid #43474c; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #b8c8da; flex-shrink: 0; transition: background 0.2s, color 0.2s; }
-    .step-group:hover .step-num { background: #b8c8da; color: #223240; }
+    .article-body code { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; background: #2a2a2a; color: #66dd8b; padding: 0.15rem 0.45rem; border-radius: 0.3rem; border: 1px solid rgba(102,221,139,0.15); }
+    .step-num { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #201f1f; border: 1px solid #43474c; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.8rem; color: #b8c8da; flex-shrink: 0; transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .step-group:hover .step-num { background: #66dd8b; color: #003919; border-color: #66dd8b; }
+    .hover-lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.28); }
   </style>
 
   <script type="application/ld+json">
@@ -151,19 +153,19 @@
 <body class="bg-background text-on-surface">
 
 <!-- ── Nav ─────────────────────────────────────────────────────────── -->
-<header class="sticky top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl shadow-[0_4px_40px_rgba(0,0,0,0.5)]">
+<header class="sticky top-0 w-full z-50 bg-[#131313]/85 backdrop-blur-xl border-b border-outline-variant/10">
   <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
     <div class="flex items-center gap-3">
-      <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">settings_remote</span>
-      <a href="/" class="text-xl font-bold tracking-tighter text-on-surface uppercase font-headline">AutoMagisch Wonen</a>
+      <span class="material-symbols-outlined text-secondary text-xl" style="font-variation-settings:'FILL' 1;">settings_remote</span>
+      <a href="/" class="text-lg font-bold tracking-tighter text-on-surface uppercase font-headline">AutoMagisch Wonen</a>
     </div>
-    <nav class="hidden md:flex items-center gap-8 font-label text-[0.6875rem] tracking-widest uppercase">
-      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/">Home</a>
-      <a class="text-secondary border-b-2 border-secondary pb-1" href="/blogs">Artikelen</a>
-      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/over-mij">Over mij</a>
+    <nav class="hidden md:flex items-center gap-1 font-label text-[0.6875rem] tracking-widest uppercase">
+      <a class="px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-300" href="/">Home</a>
+      <a class="px-3 py-1.5 rounded-full bg-secondary/15 text-secondary font-bold transition-all duration-300" href="/blogs">Artikelen</a>
+      <a class="px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all duration-300" href="/over-mij">Over mij</a>
     </nav>
     <button aria-label="Zoeken" class="p-2 hover:bg-surface-container-high transition-all duration-300 rounded-full">
-      <span class="material-symbols-outlined text-primary">search</span>
+      <span class="material-symbols-outlined text-primary text-xl">search</span>
     </button>
   </div>
 </header>
@@ -536,7 +538,7 @@
 </main>
 
 <!-- ── Footer ─────────────────────────────────────────────────────── -->
-<footer class="bg-[#131313] w-full py-12 border-t border-outline-variant/15">
+<footer class="w-full py-12 border-t border-outline-variant/10">
   <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
     <div class="space-y-3 text-center md:text-left">
       <div class="flex items-center justify-center md:justify-start gap-2">
@@ -548,9 +550,9 @@
       </p>
     </div>
     <nav class="flex flex-wrap gap-6 justify-center text-[0.6875rem] font-label tracking-widest uppercase">
-      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/affiliate-disclaimer">Affiliate disclaimer</a>
-      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/privacybeleid">Privacybeleid</a>
-      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/over-mij">Over mij</a>
+      <a class="text-on-surface-variant/35 hover:text-primary transition-colors duration-300" href="/affiliate-disclaimer">Affiliate disclaimer</a>
+      <a class="text-on-surface-variant/35 hover:text-primary transition-colors duration-300" href="/privacybeleid">Privacybeleid</a>
+      <a class="text-on-surface-variant/35 hover:text-primary transition-colors duration-300" href="/over-mij">Over mij</a>
     </nav>
   </div>
 </footer>

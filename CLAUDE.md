@@ -8,7 +8,7 @@ een automation, legt de logica uit en linkt naar de benodigde hardware via bol.c
 
 **Hosting:** Cloudflare Pages (statisch)
 **Taal:** Nederlands — altijd `je`/`jouw`, nooit `u`/`uw`
-**Design:** Obsidian dark theme (Space Grotesk + Inter, emerald + steel blue)
+**Design:** Obsidian dark theme (Space Grotesk + Outfit, emerald + steel blue)
 
 ## PUSH-REGELS
 
@@ -63,7 +63,7 @@ Niveaus: `Starter` | `Gemiddeld` | `Gevorderd`
 
 - **Hosting:** Cloudflare Pages (statisch)
 - **CSS/JS:** Tailwind CSS CDN (inline config) + vanilla JS
-- **Fonts:** Google Fonts CDN (Space Grotesk, Inter, JetBrains Mono, Material Symbols)
+- **Fonts:** Google Fonts CDN (Space Grotesk, Outfit, JetBrains Mono, Material Symbols)
 - **Afbeeldingen:** Zelf-gehost in `public/images/`
 
 ## Vaste stijlregels
