@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html class="dark" lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Artikelen – AutoMagisch Wonen</title>
+  <meta name="description" content="Home Assistant automations, hardware-gidsen en tips voor het slimme huis. Starters en gevorderden welkom.">
+  <link rel="canonical" href="https://automagischwonen.nl/blogs/">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background":                "#131313",
+            "surface":                   "#131313",
+            "surface-container-lowest":  "#0e0e0e",
+            "surface-container-low":     "#1c1b1b",
+            "surface-container":         "#201f1f",
+            "surface-container-high":    "#2a2a2a",
+            "surface-container-highest": "#353534",
+            "surface-variant":           "#353534",
+            "on-surface":                "#e5e2e1",
+            "on-surface-variant":        "#c4c7cc",
+            "on-background":             "#e5e2e1",
+            "primary":                   "#b8c8da",
+            "on-primary":                "#223240",
+            "primary-container":         "#8292a3",
+            "secondary":                 "#66dd8b",
+            "on-secondary":              "#003919",
+            "secondary-container":       "#25a55a",
+            "outline":                   "#8e9196",
+            "outline-variant":           "#43474c",
+            "error":                     "#ffb4ab",
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem", xl: "0.75rem",
+            "2xl": "1rem", "3xl": "1.5rem", full: "9999px",
+          },
+          fontFamily: {
+            headline: ["Space Grotesk", "sans-serif"],
+            body:     ["Inter", "sans-serif"],
+            label:    ["Inter", "sans-serif"],
+            mono:     ["JetBrains Mono", "Consolas", "monospace"],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+    .font-headline { font-family: 'Space Grotesk', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .glass-card { background: rgba(53, 53, 52, 0.4); backdrop-filter: blur(12px); }
+    .pulse-dot { animation: amw-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes amw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    .text-gradient { background: linear-gradient(135deg, #b8c8da 0%, #66dd8b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+
+<!-- ── Nav ─────────────────────────────────────────────────────────── -->
+<header class="sticky top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl shadow-[0_4px_40px_rgba(0,0,0,0.5)]">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">settings_remote</span>
+      <a href="/" class="text-xl font-bold tracking-tighter text-on-surface uppercase font-headline">AutoMagisch Wonen</a>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 font-label text-[0.6875rem] tracking-widest uppercase">
+      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/">Home</a>
+      <a class="text-secondary border-b-2 border-secondary pb-1" href="/blogs">Artikelen</a>
+      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/over-mij">Over mij</a>
+    </nav>
+    <button aria-label="Zoeken" class="p-2 hover:bg-surface-container-high transition-all duration-300 rounded-full">
+      <span class="material-symbols-outlined text-primary">search</span>
+    </button>
+  </div>
+</header>
+
+<main class="flex-1 pb-24">
+
+  <!-- ── Hero ───────────────────────────────────────────────────────── -->
+  <section class="py-16 border-b border-outline-variant/10">
+    <div class="max-w-7xl mx-auto px-6">
+      <nav aria-label="Broodkruimelpad" class="mb-6">
+        <ol class="flex gap-2 text-sm text-on-surface-variant list-none flex-wrap items-center">
+          <li><a href="/" class="hover:text-primary transition-colors">AutoMagisch Wonen</a></li>
+          <li class="text-outline-variant/60 mx-1">›</li>
+          <li class="text-on-surface">Artikelen</li>
+        </ol>
+      </nav>
+      <span class="text-[0.6875rem] font-bold tracking-widest uppercase text-secondary mb-3 block">Kennisbank</span>
+      <h1 class="text-5xl md:text-6xl font-headline font-bold tracking-tighter mb-4">
+        Artikelen &amp; Gidsen
+      </h1>
+      <p class="text-on-surface-variant text-lg max-w-2xl">
+        Automations, hardware-tips en stap-voor-stap gidsen voor je slimme huis.
+        Van de eerste sensor tot complexe aanwezigheidsdetectie.
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-6 pt-12">
+    <div class="flex flex-col lg:flex-row gap-12">
+
+      <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+      <aside class="lg:w-56 shrink-0 space-y-8">
+        <div>
+          <h3 class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Categorie</h3>
+          <nav class="space-y-1" id="cat-nav">
+            <button onclick="setFilter('all','cat')" data-cat="all"
+              class="filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-secondary text-on-secondary font-semibold transition-all text-sm text-left">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">view_list</span>Alle artikelen
+            </button>
+            <button onclick="setFilter('Automatisering','cat')" data-cat="Automatisering"
+              class="filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">precision_manufacturing</span>Automatisering
+            </button>
+            <button onclick="setFilter('Hardware','cat')" data-cat="Hardware"
+              class="filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">memory</span>Hardware
+            </button>
+            <button onclick="setFilter('Energie','cat')" data-cat="Energie"
+              class="filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">bolt</span>Energie
+            </button>
+          </nav>
+        </div>
+        <div>
+          <h3 class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant mb-4">Niveau</h3>
+          <nav class="space-y-1" id="level-nav">
+            <button onclick="setFilter('all','level')" data-level="all"
+              class="filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-high text-on-surface font-semibold transition-all text-sm text-left border border-secondary/30">
+              Alles
+            </button>
+            <button onclick="setFilter('Starter','level')" data-level="Starter"
+              class="filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
+              Starter
+            </button>
+            <button onclick="setFilter('Gemiddeld','level')" data-level="Gemiddeld"
+              class="filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
+              Gemiddeld
+            </button>
+            <button onclick="setFilter('Gevorderd','level')" data-level="Gevorderd"
+              class="filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left">
+              Gevorderd
+            </button>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- ── Main feed ────────────────────────────────────────────────── -->
+      <section class="flex-1 min-w-0">
+        <!-- Featured (newest) -->
+        <div id="featured-slot" style="min-height:300px"></div>
+        <!-- Rest -->
+        <div class="space-y-8 mt-10" id="article-list" style="min-height:300px"></div>
+        <!-- Load more -->
+        <button id="toon-meer-btn" class="hidden mt-10 w-full py-4 rounded-full border-2 border-primary text-primary font-bold hover:bg-primary hover:text-on-primary transition-all uppercase text-sm tracking-widest">
+          Meer artikelen laden
+        </button>
+        <p id="empty-state" class="hidden text-on-surface-variant text-sm py-16 text-center font-mono uppercase tracking-widest">
+          Geen artikelen gevonden in deze selectie.
+        </p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer class="bg-[#131313] w-full py-12 border-t border-outline-variant/15">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
+    <div class="space-y-3 text-center md:text-left">
+      <div class="flex items-center justify-center md:justify-start gap-2">
+        <span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings:'FILL' 1;">settings_remote</span>
+        <span class="text-primary font-black font-headline uppercase tracking-tighter">AutoMagisch Wonen</span>
+      </div>
+      <p class="text-on-surface-variant/40 text-[0.6875rem] tracking-widest uppercase">
+        &copy; <span id="jaar"></span> AutoMagisch Wonen. Sommige links zijn affiliate-links.
+      </p>
+    </div>
+    <nav class="flex flex-wrap gap-6 justify-center text-[0.6875rem] font-label tracking-widest uppercase">
+      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/affiliate-disclaimer">Affiliate disclaimer</a>
+      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/privacybeleid">Privacybeleid</a>
+      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/over-mij">Over mij</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('jaar').textContent = new Date().getFullYear();
+
+  const PAGE_SIZE = 8;
+  const MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const LEVEL_COLOR = {
+    'Starter':   'text-primary bg-primary/10 border-primary/20',
+    'Gemiddeld': 'text-on-surface-variant bg-surface-container-high border-outline-variant/20',
+    'Gevorderd': 'text-secondary bg-secondary/10 border-secondary/20',
+  };
+
+  let allBlogs = [], activeCat = 'all', activeLevel = 'all', visibleCount = PAGE_SIZE;
+
+  function formatDate(iso) {
+    const d = new Date(iso + 'T00:00:00');
+    return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function getFiltered() {
+    return allBlogs.filter(b =>
+      (activeCat   === 'all' || b.category === activeCat) &&
+      (activeLevel === 'all' || b.level    === activeLevel)
+    );
+  }
+
+  function featuredHTML(b) {
+    const lc = LEVEL_COLOR[b.level] || LEVEL_COLOR['Starter'];
+    return `<a href="/blogs/${b.slug}" class="block relative w-full aspect-[21/9] rounded-3xl overflow-hidden group border border-outline-variant/10">
+      <img src="${b.image}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale-[30%]" width="1200" height="514" fetchpriority="high" onerror="this.style.display='none'"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent"></div>
+      <div class="absolute bottom-0 p-8 md:p-12 max-w-2xl">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-3 py-1 rounded-full border text-[0.6875rem] font-bold uppercase tracking-widest backdrop-blur-sm ${lc}">${b.level || 'Starter'}</span>
+          <span class="text-[0.6875rem] font-bold tracking-widest uppercase text-secondary">${b.category}</span>
+          <span class="text-on-surface-variant/40 text-[0.6875rem]">•</span>
+          <span class="text-on-surface-variant text-[0.6875rem]">${formatDate(b.date)}</span>
+        </div>
+        <h2 class="text-white text-2xl md:text-3xl font-headline font-bold mb-3 leading-tight">${b.title}</h2>
+        <p class="text-white/70 text-sm md:text-base mb-4 line-clamp-2 leading-relaxed">${b.description}</p>
+        <span class="inline-flex items-center text-secondary font-bold gap-1 text-sm uppercase tracking-widest">
+          Lees artikel <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+        </span>
+      </div>
+    </a>`;
+  }
+
+  function articleHTML(b) {
+    const lc = LEVEL_COLOR[b.level] || LEVEL_COLOR['Starter'];
+    return `<article class="blog-article flex flex-col md:flex-row gap-6 items-start group">
+      <div class="w-full md:w-56 aspect-video rounded-2xl overflow-hidden bg-surface-container-low shrink-0">
+        <img src="${b.image}" alt="${b.title}" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0" width="224" height="126" loading="lazy" onerror="this.style.display='none'"/>
+      </div>
+      <div class="flex-1 py-1">
+        <div class="flex items-center gap-3 mb-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded-full border text-[0.625rem] font-bold uppercase tracking-widest ${lc}">${b.level || 'Starter'}</span>
+          <span class="text-secondary font-bold text-[0.625rem] uppercase tracking-widest">${b.category}</span>
+          <span class="text-on-surface-variant/40 text-[0.625rem]">•</span>
+          <span class="text-on-surface-variant text-[0.625rem]">${formatDate(b.date)}</span>
+        </div>
+        <h3 class="text-lg font-headline font-bold text-on-surface mb-2 leading-snug group-hover:text-secondary transition-colors">${b.title}</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed mb-3 line-clamp-2">${b.description}</p>
+        <a href="/blogs/${b.slug}" class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-1 hover:text-secondary transition-colors">
+          Lees meer <span class="material-symbols-outlined text-xs transition-transform group-hover:translate-x-1">arrow_forward</span>
+        </a>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    const blogs = getFiltered();
+    const featured = blogs[0];
+    const rest = blogs.slice(1);
+
+    document.getElementById('featured-slot').innerHTML = featured ? featuredHTML(featured) : '';
+    document.getElementById('article-list').innerHTML  = rest.slice(0, visibleCount).map(articleHTML).join('');
+
+    const btn = document.getElementById('toon-meer-btn');
+    btn.classList.toggle('hidden', rest.length <= visibleCount);
+    document.getElementById('empty-state').classList.toggle('hidden', blogs.length > 0);
+  }
+
+  function setFilter(val, type) {
+    if (type === 'cat') {
+      activeCat = val;
+      document.querySelectorAll('.filter-cat').forEach(btn => {
+        const active = btn.dataset.cat === val;
+        btn.className = active
+          ? 'filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-secondary text-on-secondary font-semibold transition-all text-sm text-left'
+          : 'filter-cat w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left';
+      });
+    } else {
+      activeLevel = val;
+      document.querySelectorAll('.filter-level').forEach(btn => {
+        const active = btn.dataset.level === val;
+        btn.className = active
+          ? 'filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-high text-on-surface font-semibold transition-all text-sm text-left border border-secondary/30'
+          : 'filter-level w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-high text-on-surface-variant transition-all text-sm text-left';
+      });
+    }
+    visibleCount = PAGE_SIZE;
+    render();
+  }
+
+  document.getElementById('toon-meer-btn').addEventListener('click', () => { visibleCount += PAGE_SIZE; render(); });
+
+  // URL param filter support: /blogs?filter=starter
+  const urlParams = new URLSearchParams(window.location.search);
+  const filterParam = urlParams.get('filter');
+  if (filterParam === 'starter') activeLevel = 'Starter';
+
+  fetch('/blogs/index.json').then(r => r.json()).then(data => {
+    allBlogs = data;
+    render();
+  });
+</script>
+</body>
+</html>

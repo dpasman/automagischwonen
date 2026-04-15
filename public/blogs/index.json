@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "smart-ventilation-hacs-integratie",
+    "title": "Smart Ventilation: weet precies wanneer je een raam moet openen",
+    "category": "Automatisering",
+    "level": "Gemiddeld",
+    "date": "2026-04-14",
+    "image": "/images/smart-ventilation-hacs.jpg",
+    "description": "Smart Ventilation is een gratis HACS-integratie die per kamer een ventilatie-efficiëntiescore berekent. Geen giswerk meer: je Home Assistant vertelt je wanneer en waar je een raam open moet doen.",
+    "devices": ["climate", "presence_detection"]
+  },
+  {
+    "slug": "robotstofzuiger-automatisch-plannen",
+    "title": "Robotstofzuiger automatisch laten rijden als niemand thuis is",
+    "category": "Automatisering",
+    "level": "Starter",
+    "date": "2026-04-14",
+    "image": "/images/robotstofzuiger-automation.jpg",
+    "description": "Home Assistant stuurt je robotstofzuiger alleen als je weg bent, de laatste reiniging meer dan 16 uur geleden was en hij gedockt staat. Zo blijft je vloer schoon zonder dat je er iets voor doet.",
+    "devices": ["vacuum", "presence_detection"]
+  }
+]

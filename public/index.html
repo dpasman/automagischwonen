@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="dark" lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>AutoMagisch Wonen – Home Assistant automations, hardware en gidsen</title>
+  <meta name="description" content="Praktische Home Assistant automations, eerlijke hardware-aanbevelingen en stap-voor-stap gidsen voor het slimme huis. Gemaakt door een enthousiasteling, voor enthousiastelingen.">
+  <link rel="canonical" href="https://automagischwonen.nl/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://automagischwonen.nl/">
+  <meta property="og:title" content="AutoMagisch Wonen – Home Assistant automations en hardware">
+  <meta property="og:description" content="Praktische automations, eerlijke hardware-tips en stap-voor-stap gidsen voor je slimme huis.">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:image" content="https://automagischwonen.nl/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AutoMagisch Wonen">
+  <meta name="twitter:description" content="Home Assistant automations, hardware en gidsen.">
+  <meta name="twitter:image" content="https://automagischwonen.nl/og-image.png">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background":                 "#131313",
+            "surface":                    "#131313",
+            "surface-container-lowest":   "#0e0e0e",
+            "surface-container-low":      "#1c1b1b",
+            "surface-container":          "#201f1f",
+            "surface-container-high":     "#2a2a2a",
+            "surface-container-highest":  "#353534",
+            "surface-variant":            "#353534",
+            "on-surface":                 "#e5e2e1",
+            "on-surface-variant":         "#c4c7cc",
+            "on-background":              "#e5e2e1",
+            "primary":                    "#b8c8da",
+            "on-primary":                 "#223240",
+            "primary-container":          "#8292a3",
+            "secondary":                  "#66dd8b",
+            "on-secondary":               "#003919",
+            "secondary-container":        "#25a55a",
+            "outline":                    "#8e9196",
+            "outline-variant":            "#43474c",
+            "error":                      "#ffb4ab",
+            "error-container":            "#93000a",
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg:   "0.5rem",
+            xl:   "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            full: "9999px",
+          },
+          fontFamily: {
+            headline: ["Space Grotesk", "sans-serif"],
+            body:     ["Inter", "sans-serif"],
+            label:    ["Inter", "sans-serif"],
+            mono:     ["JetBrains Mono", "Consolas", "monospace"],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #131313; color: #e5e2e1; }
+    .font-headline { font-family: 'Space Grotesk', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .glass-card { background: rgba(53, 53, 52, 0.4); backdrop-filter: blur(12px); }
+    .pulse-dot { animation: amw-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes amw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    .text-gradient { background: linear-gradient(135deg, #b8c8da 0%, #66dd8b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .primary-gradient { background: linear-gradient(135deg, #b8c8da 0%, #66dd8b 100%); }
+    .ambient-glow { filter: drop-shadow(0 0 8px rgba(184, 200, 218, 0.15)); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AutoMagisch Wonen",
+    "url": "https://automagischwonen.nl",
+    "description": "Home Assistant automations, hardware en gidsen voor het slimme huis",
+    "inLanguage": "nl-NL"
+  }
+  </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+
+<!-- ── Nav ─────────────────────────────────────────────────────────── -->
+<header class="sticky top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl shadow-[0_4px_40px_rgba(0,0,0,0.5)]">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">settings_remote</span>
+      <a href="/" class="text-xl font-bold tracking-tighter text-on-surface uppercase font-headline">AutoMagisch Wonen</a>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 font-label text-[0.6875rem] tracking-widest uppercase">
+      <a class="text-secondary border-b-2 border-secondary pb-1" href="/">Home</a>
+      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/blogs">Artikelen</a>
+      <a class="text-on-surface-variant hover:text-secondary transition-colors" href="/over-mij">Over mij</a>
+    </nav>
+    <button aria-label="Zoeken" class="p-2 hover:bg-surface-container-high transition-all duration-300 rounded-full">
+      <span class="material-symbols-outlined text-primary">search</span>
+    </button>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6">
+
+  <!-- ── Hero ───────────────────────────────────────────────────────── -->
+  <section class="py-24 relative overflow-hidden">
+    <!-- Ambient gradient blob -->
+    <div class="absolute top-0 right-0 -z-10 w-2/3 h-full pointer-events-none" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 blur-3xl opacity-40"></div>
+    </div>
+
+    <div class="flex flex-col md:flex-row items-center gap-16">
+      <div class="flex-1 space-y-8">
+        <!-- Live status indicator -->
+        <div class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-high rounded-full w-fit border border-outline-variant/20">
+          <span class="w-2 h-2 rounded-full bg-secondary pulse-dot"></span>
+          <span class="text-[0.6875rem] font-bold tracking-widest uppercase text-secondary">Home Status: Actief</span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-bold font-headline tracking-tighter leading-[1.0]">
+          Jouw huis.<br>
+          <span class="text-gradient">Op de automatische piloot.</span>
+        </h1>
+
+        <p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">
+          Praktische Home Assistant automations, eerlijke hardware-tips en
+          stap-voor-stap gidsen. Gemaakt door een enthousiasteling, voor enthousiastelingen.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="/blogs" class="primary-gradient text-on-primary font-bold px-8 py-4 rounded-full hover:opacity-90 transition-opacity flex items-center gap-2">
+            Bekijk artikelen
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="/blogs?filter=starter" class="bg-surface-container-high text-on-surface font-bold px-8 py-4 rounded-full border border-outline-variant/20 hover:bg-surface-container-highest transition-colors">
+            Begin hier
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero card -->
+      <div class="flex-1 relative hidden md:block">
+        <div class="glass-card rounded-3xl p-4 overflow-hidden shadow-2xl rotate-1 border border-outline-variant/15">
+          <div class="bg-surface-container-lowest rounded-2xl aspect-[4/3] flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10"></div>
+            <div class="text-center z-10 p-8">
+              <span class="material-symbols-outlined text-secondary text-5xl block mb-4" style="font-variation-settings:'FILL' 1;">home_iot_device</span>
+              <p class="text-on-surface-variant text-sm font-mono uppercase tracking-widest">automation.yaml</p>
+              <p class="text-secondary font-mono text-xs mt-2 opacity-70">alias: "Robotstofzuiger..."</p>
+            </div>
+          </div>
+        </div>
+        <!-- Floating stat widget -->
+        <div class="absolute -bottom-6 -left-6 glass-card p-5 rounded-2xl shadow-2xl border border-outline-variant/15 -rotate-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">bolt</span>
+            </div>
+            <div>
+              <div class="text-[0.6875rem] uppercase tracking-widest text-on-surface-variant">Energiebesparing</div>
+              <div class="text-lg font-bold font-headline text-on-surface">12% <span class="text-secondary text-xs">per maand</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Laatste artikelen ──────────────────────────────────────────── -->
+  <section class="mt-16 pb-24">
+    <div class="flex justify-between items-end mb-12">
+      <div>
+        <span class="text-[0.6875rem] font-bold tracking-widest uppercase text-secondary">Kennisbank</span>
+        <h2 class="text-4xl font-headline font-bold mt-2 tracking-tighter">Laatste artikelen</h2>
+      </div>
+      <a class="text-primary hover:text-secondary transition-colors font-bold uppercase text-xs tracking-widest flex items-center gap-2" href="/blogs">
+        Alle artikelen
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+    <!-- Gevuld door JS vanuit /blogs/index.json — niet handmatig bewerken -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="home-blog-cards" style="min-height:320px">
+      <!-- JS placeholder -->
+      <div class="md:col-span-3 flex items-center justify-center py-16 text-on-surface-variant/40">
+        <span class="material-symbols-outlined text-4xl mr-3">pending</span>
+        <span class="font-mono text-sm">Artikelen laden...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Waarom Home Assistant ──────────────────────────────────────── -->
+  <section class="py-24 bg-surface-container-low rounded-[3rem] px-8 md:px-16 mb-24 relative overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-secondary/5 rounded-full blur-[120px]" aria-hidden="true"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-primary/5 rounded-full blur-[120px]" aria-hidden="true"></div>
+
+    <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+      <div class="flex flex-col items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center ambient-glow">
+          <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;" aria-hidden="true">code</span>
+        </div>
+        <h3 class="text-xl font-bold font-headline">YAML dat werkt</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Geen theoretische voorbeelden. Elke automation is getest op een echte installatie.</p>
+      </div>
+      <div class="flex flex-col items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center ambient-glow">
+          <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;" aria-hidden="true">shopping_bag</span>
+        </div>
+        <h3 class="text-xl font-bold font-headline">Eerlijke hardware-tips</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Welke Zigbee-sensoren overleven twee jaar? Welke bridge geeft problemen? Dat lees je hier.</p>
+      </div>
+      <div class="flex flex-col items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center ambient-glow">
+          <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;" aria-hidden="true">rocket_launch</span>
+        </div>
+        <h3 class="text-xl font-bold font-headline">Van nul naar slim</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Of je net begint of al 200 entiteiten beheert: er is altijd iets nieuws te automatiseren.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────── -->
+<footer class="bg-[#131313] w-full py-12 border-t border-outline-variant/15">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
+    <div class="space-y-3 text-center md:text-left">
+      <div class="flex items-center justify-center md:justify-start gap-2">
+        <span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings:'FILL' 1;">settings_remote</span>
+        <span class="text-primary font-black font-headline uppercase tracking-tighter">AutoMagisch Wonen</span>
+      </div>
+      <p class="text-on-surface-variant/40 text-[0.6875rem] tracking-widest uppercase">
+        &copy; <span id="jaar"></span> AutoMagisch Wonen. Sommige links zijn affiliate-links.
+      </p>
+    </div>
+    <nav class="flex flex-wrap gap-6 justify-center text-[0.6875rem] font-label tracking-widest uppercase">
+      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/affiliate-disclaimer">Affiliate disclaimer</a>
+      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/privacybeleid">Privacybeleid</a>
+      <a class="text-on-surface-variant/40 hover:text-primary transition-colors" href="/over-mij">Over mij</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('jaar').textContent = new Date().getFullYear();
+
+  const MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const LEVEL_COLOR = { 'Starter': 'text-primary bg-primary/10 border-primary/20', 'Gevorderd': 'text-secondary bg-secondary/10 border-secondary/20', 'Gemiddeld': 'text-on-surface-variant bg-surface-container-high border-outline-variant/20' };
+
+  function formatDate(iso) {
+    const d = new Date(iso + 'T00:00:00');
+    return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function cardHTML(b) {
+    const levelClass = LEVEL_COLOR[b.level] || LEVEL_COLOR['Starter'];
+    return `<article class="group bg-surface-container-low rounded-3xl overflow-hidden hover:bg-surface-container-high transition-all duration-300 hover:-translate-y-1">
+      <div class="relative h-52 overflow-hidden bg-surface-container">
+        <img src="${b.image}" alt="${b.title}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" width="400" height="208" loading="lazy" onerror="this.style.display='none'"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low/80 via-transparent to-transparent"></div>
+        <span class="absolute top-4 left-4 px-3 py-1 rounded-full border text-[0.6875rem] font-bold uppercase tracking-widest backdrop-blur-sm ${levelClass}">${b.level || 'Starter'}</span>
+      </div>
+      <div class="p-7 space-y-3">
+        <time class="text-[0.6875rem] font-medium tracking-widest uppercase text-on-surface-variant">${formatDate(b.date)}</time>
+        <h3 class="text-lg font-headline font-bold leading-snug group-hover:text-secondary transition-colors">${b.title}</h3>
+        <p class="text-on-surface-variant text-sm leading-relaxed line-clamp-2">${b.description}</p>
+        <a href="/blogs/${b.slug}" class="text-primary font-bold text-sm uppercase tracking-widest flex items-center gap-2 hover:text-secondary transition-colors pt-2">
+          Lees meer <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </article>`;
+  }
+
+  fetch('/blogs/index.json')
+    .then(r => r.json())
+    .then(blogs => {
+      const el = document.getElementById('home-blog-cards');
+      if (!blogs.length) {
+        el.innerHTML = '<div class="md:col-span-3 text-center py-16 text-on-surface-variant/40 text-sm font-mono uppercase tracking-widest">Nog geen artikelen gepubliceerd.</div>';
+        return;
+      }
+      el.innerHTML = blogs.slice(0, 3).map(cardHTML).join('');
+    })
+    .catch(() => {
+      document.getElementById('home-blog-cards').innerHTML = '';
+    });
+</script>
+</body>
+</html>
